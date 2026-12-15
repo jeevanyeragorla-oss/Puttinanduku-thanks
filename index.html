@@ -488,7 +488,7 @@
       <div class="top-banner">HAPPY BIRTHDAY MY LOVE! 🎉💖</div>
 
       <div class="music-bar">
-        <div class="music-label">🎶 Aaromale — Playing For You</div>
+        <div class="music-label">🎶 Aaromale, Playing For You</div>
         <button class="music-btn" id="musicBtn" type="button">Pause ⏸️</button>
       </div>
 
@@ -511,11 +511,11 @@
         </p>
 
         <div class="telugu-highlight">
-          Time chala precious antaru… kani aa time neeku ivvadam naa life lo best decision, baby. Naa prathi roju, prathi nimisham, forever neekosame ivvalani undi—neetho undi, nee prathi sketch ki, prathi colour ki life long clap kottadaniki nenu ready. 🎨🍬
+          Time chala precious antaru… kani aa time neeku ivvadam naa life lo best decision, baby. Naa prathi roju, prathi nimisham, forever neekosame ivvalani undi, neetho undi, nee prathi sketch ki, prathi colour ki life long clap kottadaniki nenu ready. 🎨🍬
         </div>
 
         <div class="telugu-highlight">
-          Nuvvu puttinanduku thanks cheppali anukunna, but actually thanks cheppalsindi ee prapancham ki—nannu nee daggaraki techinanduku.<br><br>
+          Nuvvu puttinanduku thanks cheppali anukunna, but actually thanks cheppalsindi ee prapancham ki, nannu nee daggaraki techinanduku.<br><br>
           Nee daggara unte naaku peddaga em cheyyalsina avasaram ledu, just nuvvu unte chaalu. Nee navvu, nee silly mood, nee arts... anni naaku istam.
         </div>
 
@@ -528,16 +528,16 @@
         </p>
 
         <p class="closing-line">
-          I love you so much, baby—today, tomorrow, and forever. Have the happiest birthday, my Mani! ❤️🥳🎨
+          I love you so much, baby, today, tomorrow, and forever. Have the happiest birthday, my Mani! ❤️🥳🎨
         </p>
       </div>
 
-      <!-- FINAL BALCONY / TERRACE LANTERN SURPRISE -->
+      <!-- FINAL BALCONY / TERRACE SURPRISE -->
       <div class="terrace-section">
-        <button class="terrace-btn" id="terraceBtn" type="button">One Last thing— Tap After Reading</button>
+        <button class="terrace-btn" id="terraceBtn" type="button">One Last thing, Tap After Reading</button>
         <div class="terrace-reveal-box" id="terraceRevealBox">
           <p>
-            Come out onto your balcony right now and look toward my terrace! I'm flying a sky lantern into the air just for you and your 26th birthday. Make a wish, baby! 🏮❤️🌌
+            Come out onto your balcony right now and look toward my terrace! when you see a something flying Make a wish, baby! 🏮❤️🌌
           </p>
         </div>
       </div>
@@ -627,7 +627,7 @@
         options: [
           'Full mass warning mode ON 😤⚡',
           '2 minutes lo malli cute ga navvesthundi 😄💖',
-          'Both — danger + cuteness combo! 🏆✨'
+          'Both, danger + cuteness combo! 🏆✨'
         ],
         reply: 'Haha 100% accurate! System locked in! 😂❤️'
       },
@@ -637,7 +637,7 @@
         options: [
           'Everything instantly feels lighter ✨',
           'Somebody falls in love all over again ❤️',
-          'Both — zero doubts about it 🌟'
+          'Both, zero doubts about it 🌟'
         ],
         reply: 'Verified! Heart rate officially elevated! 🚀'
       }
@@ -750,9 +750,10 @@
     });
 
     var lanternIntervalStarted = false;
-    document.getElementById('terraceBtn').addEventListener('click', function() {
+    var terraceBtn = document.getElementById('terraceBtn');
+    terraceBtn.addEventListener('click', function() {
       document.getElementById('terraceRevealBox').style.display = 'block';
-      this.innerText = '🏮 Sky Lantern Launched! Look Outside! ✨';
+      terraceBtn.style.display = 'none';
       for (var i = 0; i < 8; i++) {
         setTimeout(spawnLantern, i * 250);
       }
