@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Happy Birthday Cutie Mani 🎈🎂</title>
+  <title>Happy Birthday, Maneesha Nagendla! 🎂🥳</title>
   <style>
     * {
       box-sizing: border-box;
@@ -13,25 +13,26 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: #0d0f17;
-      color: #231f20;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(145deg, #ffd6de 0%, #ffebd6 48%, #d8f0e4 100%);
+      color: #2b2226;
       min-height: 100vh;
       overflow-x: hidden;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 18px 14px env(safe-area-inset-bottom, 24px);
+      padding: 20px 14px;
       position: relative;
-      transition: background 0.8s ease;
+      transition: background 1.4s ease;
     }
 
-    body.party-mode {
-      background: linear-gradient(135deg, #ffd6e0 0%, #fff4d9 48%, #d8f5e5 100%);
+    body.intro-bg {
+      background: linear-gradient(160deg, #23192d 0%, #16111d 100%);
+      color: #f8f4fa;
     }
 
-    .party-layer {
+    .balloon-back-layer {
       position: fixed;
       inset: 0;
       pointer-events: none;
@@ -39,15 +40,35 @@
       overflow: hidden;
     }
 
+    .balloon-front-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+      overflow: hidden;
+    }
+
     .balloon {
       position: absolute;
-      bottom: -120px;
-      width: 50px;
-      height: 62px;
+      bottom: -115px;
+      width: 46px;
+      height: 56px;
       border-radius: 50% 50% 50% 50% / 45% 45% 55% 55%;
       opacity: 0.88;
       animation: floatUp linear infinite;
-      box-shadow: inset -6px -8px 14px rgba(0, 0, 0, 0.14);
+      box-shadow: inset -6px -7px 14px rgba(0, 0, 0, 0.14), inset 5px 5px 10px rgba(255, 255, 255, 0.5);
+    }
+
+    .balloon::before {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 8px;
+      height: 5px;
+      background: inherit;
+      clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
     }
 
     .balloon::after {
@@ -55,549 +76,667 @@
       position: absolute;
       bottom: -34px;
       left: 50%;
-      width: 1.5px;
-      height: 34px;
-      background: rgba(80, 70, 70, 0.35);
+      width: 1.4px;
+      height: 30px;
+      background: rgba(90, 70, 75, 0.42);
       transform: translateX(-50%);
     }
 
-    @keyframes floatUp {
-      0% { transform: translateY(0) rotate(-5deg); opacity: 0; }
-      10% { opacity: 0.9; }
-      50% { transform: translateY(-55vh) rotate(6deg); }
+    .lantern {
+      position: absolute;
+      bottom: -100px;
+      width: 38px;
+      height: 48px;
+      background: radial-gradient(circle at 50% 65%, #fff7cc 0%, #fbbf24 55%, #ea580c 100%);
+      border-radius: 12px 12px 6px 6px;
+      box-shadow: 0 0 24px rgba(251, 191, 36, 0.85), 0 0 44px rgba(234, 88, 12, 0.55);
+      animation: floatLantern linear infinite;
+      opacity: 0.95;
+    }
+
+    .lantern::after {
+      content: '';
+      position: absolute;
+      bottom: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 10px;
+      background: #ffffff;
+      border-radius: 50%;
+      box-shadow: 0 0 10px #fef08a;
+    }
+
+    @keyframes floatLantern {
+      0% { transform: translateY(0) translateX(0) scale(0.95); opacity: 0; }
+      10% { opacity: 0.95; }
+      50% { transform: translateY(-58vh) translateX(14px) scale(1); }
       90% { opacity: 0.9; }
-      100% { transform: translateY(-125vh) rotate(-5deg); opacity: 0; }
+      100% { transform: translateY(-125vh) translateX(-10px) scale(0.85); opacity: 0; }
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(-3deg); opacity: 0; }
+      8% { opacity: 0.88; }
+      50% { transform: translateY(-55vh) rotate(4deg); }
+      92% { opacity: 0.88; }
+      100% { transform: translateY(-122vh) rotate(-3deg); opacity: 0; }
     }
 
     .confetti {
       position: absolute;
-      top: -10%;
-      font-size: 22px;
+      top: -8%;
+      font-size: 19px;
       animation: fallDown linear infinite;
     }
 
     @keyframes fallDown {
       0% { transform: translateY(0) rotate(0deg); opacity: 0; }
-      15% { opacity: 1; }
-      85% { opacity: 1; }
+      12% { opacity: 0.92; }
+      88% { opacity: 0.92; }
       100% { transform: translateY(115vh) rotate(360deg); opacity: 0; }
     }
 
     .wrapper {
       position: relative;
-      z-index: 3;
+      z-index: 5;
       width: 100%;
       max-width: 540px;
       margin: 0 auto;
     }
 
-    /* STEP 1: SLOWER, SUSPENSEFUL CUTENESS OVERLOAD SCANNER & 5-TAP GAME */
     .scanner-card {
-      background: rgba(20, 24, 36, 0.97);
-      border: 2px solid #ff4769;
-      border-radius: 26px;
-      padding: 28px 18px;
+      background: rgba(31, 23, 40, 0.96);
+      border: 2px solid #f47292;
+      border-radius: 28px;
+      padding: 28px 20px;
       text-align: center;
-      color: #ffffff;
-      box-shadow: 0 0 45px rgba(255, 71, 105, 0.38);
+      box-shadow: 0 22px 55px rgba(244, 114, 146, 0.28);
     }
 
     .alert-badge {
       display: inline-block;
-      background: rgba(255, 71, 105, 0.22);
-      border: 1px solid #ff4769;
-      color: #ff758f;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.75rem;
+      background: rgba(244, 114, 146, 0.2);
+      border: 1px solid #f47292;
+      color: #ff9eb5;
+      font-size: 0.74rem;
       font-weight: 800;
-      letter-spacing: 0.06em;
-      padding: 6px 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 13px;
       border-radius: 999px;
       margin-bottom: 14px;
-      animation: pulseAlert 1.2s infinite;
     }
 
-    @keyframes pulseAlert {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.5; }
-    }
-
-    .scanner-title {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 1.42rem;
+    .scanner-card h1 {
+      font-size: 1.48rem;
+      line-height: 1.3;
+      color: #ffffff;
+      margin-bottom: 16px;
       font-weight: 800;
-      color: #ffd166;
-      line-height: 1.25;
-      margin-bottom: 14px;
     }
 
     .terminal-box {
-      background: #090b10;
-      border: 1px solid #2b3245;
+      background: #140f1c;
+      border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 16px;
-      padding: 15px;
+      padding: 14px;
       text-align: left;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.83rem;
-      line-height: 1.75;
-      color: #06d6a0;
+      font-size: 0.82rem;
+      line-height: 1.65;
+      color: #86efac;
       margin-bottom: 16px;
-      min-height: 138px;
+      min-height: 112px;
     }
 
-    .scan-line {
+    .term-line {
+      margin-bottom: 5px;
       opacity: 0;
-      transform: translateY(6px);
-      transition: all 0.5s ease;
+      animation: fadeInLine 0.5s forwards;
     }
 
-    .scan-line.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .scan-line.warn {
-      color: #ff758f;
+    .term-warn {
+      color: #fda4af;
       font-weight: 700;
     }
 
-    .scan-line.gold {
-      color: #ffd166;
-      font-weight: 700;
+    @keyframes fadeInLine {
+      to { opacity: 1; }
     }
 
-    .scan-progress-wrap {
+    .progress-wrap {
       width: 100%;
-      height: 12px;
-      background: #1f2536;
+      height: 9px;
+      background: #2c2138;
       border-radius: 999px;
       overflow: hidden;
       margin-bottom: 18px;
     }
 
-    .scan-progress-bar {
+    .progress-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #06d6a0 0%, #ffd166 50%, #ff4769 100%);
-      transition: width 5.2s cubic-bezier(0.22, 1, 0.36, 1);
+      background: linear-gradient(90deg, #f47292 0%, #fbbf24 100%);
+      transition: width 0.5s ease;
     }
 
-    .defuse-zone {
+    .game-zone {
       display: none;
-      animation: fadeIn 0.6s ease forwards;
+      margin-top: 6px;
+      animation: fadeInLine 0.6s forwards;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .defuse-prompt {
-      font-size: 0.95rem;
-      color: #e2e8f0;
-      margin-bottom: 12px;
-      line-height: 1.5;
-    }
-
-    .dodge-arena {
-      position: relative;
-      width: 100%;
-      height: 215px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1.5px dashed rgba(255, 117, 143, 0.55);
+    .question-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 18px;
-      overflow: hidden;
-      margin-bottom: 12px;
+      padding: 16px 14px;
+      margin-bottom: 14px;
     }
 
-    .defuse-btn {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      background: linear-gradient(135deg, #ff4769 0%, #d92b4b 100%);
-      color: #ffffff;
-      border: 2px solid #ffd166;
-      padding: 14px 22px;
-      border-radius: 999px;
+    .step-counter {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #fbbf24;
       font-weight: 800;
-      font-size: 0.9rem;
-      cursor: pointer;
-      box-shadow: 0 8px 24px rgba(255, 71, 105, 0.55);
-      white-space: nowrap;
-      transition: top 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), left 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.25s ease;
-      touch-action: manipulation;
+      margin-bottom: 6px;
     }
 
-    .dodge-status {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.86rem;
+    .question-text {
+      color: #ffffff;
+      font-size: 1.02rem;
       font-weight: 700;
-      color: #ffd166;
-      min-height: 24px;
+      line-height: 1.45;
+      margin-bottom: 14px;
     }
 
-    /* STEP 2: FULL MIDNIGHT LETTER & LOCAL MP3 PLAYER */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1.5px solid rgba(244, 114, 146, 0.45);
+      color: #ffffff;
+      padding: 13px 16px;
+      border-radius: 14px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.22s ease;
+    }
+
+    .opt-btn:active {
+      transform: scale(0.98);
+    }
+
+    .opt-btn.selected {
+      background: linear-gradient(135deg, #ec587c 0%, #d94167 100%);
+      border-color: #ffffff;
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(236, 88, 124, 0.4);
+    }
+
+    .status-msg {
+      color: #ff9eb5;
+      font-size: 0.88rem;
+      font-weight: 700;
+      min-height: 22px;
+      margin-top: 6px;
+    }
+
     .letter-card {
       display: none;
-      background: rgba(255, 255, 255, 0.97);
-      border: 3px solid #ffffff;
-      border-radius: 28px;
-      padding: 26px 18px;
-      box-shadow: 0 24px 60px rgba(66, 48, 51, 0.16);
-      animation: popIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      background: rgba(255, 250, 248, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 2px solid #ffffff;
+      border-radius: 30px;
+      padding: 30px 22px;
+      box-shadow: 0 22px 58px rgba(168, 68, 92, 0.16);
+      animation: gentleReveal 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    @keyframes popIn {
-      from { opacity: 0; transform: scale(0.93) translateY(20px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
+    @keyframes gentleReveal {
+      0% { opacity: 0; transform: translateY(22px); }
+      100% { opacity: 1; transform: translateY(0); }
     }
 
-    .midnight-banner {
-      background: linear-gradient(135deg, #ff4769 0%, #f59e0b 100%);
-      color: #fff;
+    .top-banner {
+      background: linear-gradient(135deg, #e85d75 0%, #f0935b 100%);
+      color: #ffffff;
       text-align: center;
       padding: 12px 14px;
       border-radius: 16px;
       font-weight: 800;
-      font-size: 0.9rem;
-      letter-spacing: 0.02em;
+      font-size: 0.94rem;
+      letter-spacing: 0.05em;
       margin-bottom: 18px;
-      box-shadow: 0 8px 20px rgba(255, 71, 105, 0.25);
+      box-shadow: 0 8px 20px rgba(232, 93, 117, 0.28);
     }
 
-    .audio-card {
-      background: linear-gradient(135deg, #fff0f4 0%, #fff8e7 100%);
-      border: 2px solid #ffc2d1;
-      border-radius: 20px;
-      padding: 14px;
-      margin-bottom: 20px;
-      text-align: center;
-    }
-
-    .audio-header {
+    .music-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 10px;
+      background: #ffe9ee;
+      border: 1.5px solid #f8c4d0;
+      padding: 10px 15px;
+      border-radius: 999px;
+      margin-bottom: 22px;
       gap: 8px;
     }
 
-    .audio-title {
-      font-weight: 800;
-      font-size: 0.9rem;
-      color: #d92b4b;
-      text-align: left;
+    .music-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #c23b56;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    .audio-btn {
-      background: #ff4769;
+    .music-btn {
+      background: #e85d75;
       color: #fff;
       border: none;
-      padding: 7px 14px;
+      padding: 6px 15px;
       border-radius: 999px;
       font-size: 0.8rem;
-      font-weight: 800;
+      font-weight: 700;
       cursor: pointer;
-      white-space: nowrap;
     }
 
-    audio {
-      width: 100%;
-      height: 38px;
-      border-radius: 999px;
-      outline: none;
-    }
-
-    .header-art {
+    .header-block {
       text-align: center;
-      margin-bottom: 20px;
-      padding-bottom: 16px;
-      border-bottom: 2px dashed rgba(245, 158, 11, 0.45);
-    }
-
-    .nickname-row {
-      display: flex;
-      justify-content: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
-
-    .nick-tag {
-      background: #ffe8ee;
-      color: #d92b4b;
-      font-size: 0.75rem;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 2px dashed rgba(240, 147, 91, 0.45);
     }
 
     .main-title {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.85rem;
-      color: #d92b4b;
-      line-height: 1.2;
+      font-size: 1.78rem;
+      color: #c23b56;
+      line-height: 1.28;
+      margin-bottom: 8px;
+    }
+
+    .nicknames-sub {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #2f7d5d;
+      letter-spacing: 0.02em;
     }
 
     .message-body {
-      font-size: 1.02rem;
-      line-height: 1.78;
-      color: #231f20;
+      font-size: 1.03rem;
+      line-height: 1.85;
+      color: #2b2226;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 18px;
     }
 
-    .message-body strong {
-      color: #d92b4b;
+    .lead-bold-line {
+      font-weight: 800;
+      font-size: 1.08rem;
+      line-height: 1.68;
+      color: #c23b56;
     }
 
-    .telugu-box {
-      background: linear-gradient(135deg, #fff5e0 0%, #ffedf2 100%);
-      border-left: 4px solid #f59e0b;
-      padding: 15px 16px;
+    .telugu-highlight {
+      background: linear-gradient(135deg, #fff1e0 0%, #ffe8ee 100%);
+      border-left: 4px solid #eb8c55;
+      padding: 16px 18px;
       border-radius: 0 16px 16px 0;
-      font-size: 1rem;
+      font-size: 1.01rem;
+      line-height: 1.8;
+      color: #2b2226;
+    }
+
+    .closing-line {
+      font-weight: 800;
+      color: #c23b56;
+      font-size: 1.08rem;
       line-height: 1.75;
     }
 
-    .highlight-quote {
-      background: linear-gradient(135deg, #fff1f5 0%, #ebf9f0 100%);
-      border-left: 4px solid #ff4769;
-      padding: 15px 16px;
-      border-radius: 0 16px 16px 0;
-      font-family: Georgia, "Times New Roman", serif;
-      font-style: italic;
-      font-size: 1.06rem;
-      line-height: 1.7;
-    }
-
-    .footer-action {
-      margin-top: 24px;
+    .terrace-section {
+      margin-top: 26px;
+      padding-top: 22px;
+      border-top: 2px dashed rgba(235, 140, 85, 0.45);
       text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
     }
 
-    .love-btn {
-      background: linear-gradient(135deg, #ff4769 0%, #d92b4b 100%);
+    .terrace-btn {
+      background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
       border: none;
-      color: #fff;
-      padding: 14px 26px;
+      color: #ffffff;
+      padding: 15px 26px;
       border-radius: 999px;
       font-weight: 800;
       font-size: 0.98rem;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(255, 71, 105, 0.35);
+      box-shadow: 0 10px 26px rgba(234, 88, 12, 0.36);
+      animation: pulseGlow 2s infinite;
     }
 
-    .counter-text {
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: #d92b4b;
-      min-height: 20px;
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); box-shadow: 0 10px 26px rgba(234, 88, 12, 0.36); }
+      50% { transform: scale(1.03); box-shadow: 0 14px 34px rgba(245, 158, 11, 0.55); }
+    }
+
+    .terrace-reveal-box {
+      display: none;
+      margin-top: 16px;
+      background: linear-gradient(145deg, #1f172a 0%, #311c2b 100%);
+      border: 2px solid #fbbf24;
+      border-radius: 22px;
+      padding: 22px 18px;
+      color: #fffbeb;
+      box-shadow: 0 16px 40px rgba(234, 88, 12, 0.28);
+      animation: gentleReveal 0.8s ease forwards;
+    }
+
+    .terrace-reveal-box p {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: #fef3c7;
+      font-weight: 600;
     }
   </style>
 </head>
-<body>
+<body class="intro-bg">
 
-  <div class="party-layer" id="partyLayer"></div>
+  <audio id="bgMusic" preload="auto" loop>
+    <source src="song.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="balloon-back-layer" id="balloonBack"></div>
+  <div class="balloon-front-layer" id="balloonFront"></div>
 
   <main class="wrapper">
-    <!-- STEP 1: SUSPENSEFUL SYSTEM SCANNER & 5-TAP DODGING GAME -->
+    <!-- STEP 1: INTERACTIVE 3-QUESTION QUIZ -->
     <section class="scanner-card" id="scannerCard">
-      <div class="alert-badge">🚨 SYSTEM OVERRIDE • iPHONE 13 DETECTED 🚨</div>
-      <h1 class="scanner-title">CRITICAL ALERT: BIRTHDAY LEGEND FOUND</h1>
+      <div class="alert-badge">🚨 SYSTEM OVERRIDE • LEGEND DETECTED 🚨</div>
+      <h1>CRITICAL ALERT: CUTENESS OVERLOAD</h1>
 
-      <div class="terminal-box">
-        <div class="scan-line" id="line1">&gt; Connecting to Midnight Satellite... [OK]</div>
-        <div class="scan-line" id="line2">&gt; Scanning face... 999% CUTENESS OVERLOAD 💖</div>
-        <div class="scan-line" id="line3">&gt; Checking artist skills... MASTERPIECE LEVEL 🎨</div>
-        <div class="scan-line warn" id="line4">&gt; Warning: Potti attitude level too high to contain! 😂</div>
+      <div class="terminal-box" id="terminalBox"></div>
+
+      <div class="progress-wrap">
+        <div class="progress-fill" id="progressFill"></div>
       </div>
 
-      <div class="scan-progress-wrap">
-        <div class="scan-progress-bar" id="scanBar"></div>
-      </div>
-
-      <div class="defuse-zone" id="defuseZone">
-        <p class="defuse-prompt"><strong>Mani</strong>, your birthday energy is crashing the server! Tap the button <strong>5 times</strong> to stabilize!</p>
-        <div class="dodge-arena">
-          <button class="defuse-btn" id="defuseBtn" type="button">💣 DEFUSE CUTENESS BOMB</button>
+      <div class="game-zone" id="gameZone">
+        <div class="question-box">
+          <div class="step-counter" id="stepCounter">Security Check 1 of 3</div>
+          <div class="question-text" id="questionText">Loading...</div>
+          <div class="options-list" id="optionsList"></div>
         </div>
-        <div class="dodge-status" id="dodgeStatus">Waiting for target tap (0 / 5)...</div>
+        <div class="status-msg" id="statusMsg">Pick an option to clear the alert! 👆</div>
       </div>
     </section>
 
-    <!-- STEP 2: FULL MIDNIGHT LETTER & LOCAL MP3 PLAYER -->
+    <!-- STEP 2: MAIN BIRTHDAY LETTER -->
     <article class="letter-card" id="letterCard">
-      <div class="midnight-banner">🕛 12:00 AM • HAPPY BIRTHDAY MY LOVE 🎉💖</div>
+      <div class="top-banner">HAPPY BIRTHDAY MY LOVE! 🎉💖</div>
 
-      <div class="audio-card">
-        <div class="audio-header">
-          <div class="audio-title">🎶 Aaromale — For My Baby ✨</div>
-          <button class="audio-btn" id="musicBtn" type="button">Pause ⏸️</button>
-        </div>
-        <audio id="bgMusic" src="song.mp3" controls loop playsinline preload="auto"></audio>
+      <div class="music-bar">
+        <div class="music-label">🎶 Aaromale — Playing For You</div>
+        <button class="music-btn" id="musicBtn" type="button">Pause ⏸️</button>
       </div>
 
-      <div class="header-art">
-        <div class="nickname-row">
-          <span class="nick-tag">✨ Cutie</span>
-          <span class="nick-tag">🎨 Mani</span>
-          <span class="nick-tag">😄 Potti</span>
-          <span class="nick-tag">❤️ Baby</span>
-        </div>
+      <div class="header-block">
         <h1 class="main-title">Happy Birthday, Maneesha Nagendla! 🎂🥳</h1>
+        <div class="nicknames-sub">(My Cutie • My Mani • My Potti • My Baby)</div>
       </div>
 
       <div class="message-body">
-        <div class="telugu-box">
-          Nuvvu puttina roju kabatti ee roju calendar kuda konchem extra glow avthundi! Honestly Mani, manam kalisi takkuva time ey ayyi undachu, kani aa konchem time lo ne naa life ni motham marchi padesav. Nuvvu pakkana unte aa vibe eh veru—malli nannu nenu love chesukune la chesav, baby.
+        <p class="lead-bold-line">
+          Happy Birthday, Mani! 🫂 Nuvvu puttina roju kabatti, ee roju calendar kuda konchem extra glow avthundi.
+        </p>
+
+        <div class="telugu-highlight">
+          Honestly, manam kalisi takkuva time ey ayyi undachu, kani aa konchem time lo ne nuvvu naa life ni motham marchesav. Nuvvu pakkana unte aa vibe eh veru! Naa best days anni neethone start ayyayi, baby. You brought endless happiness into my world, and you are truly my peace. ✨❤️
         </div>
 
         <p>
-          I won't even pretend to measure what we have by a calendar, because a few days with you already outshine years of my life before we met. You didn't just bring happiness into my routine—you quieted all the noise in my head and reminded me what it feels like to genuinely care about myself again.
+          We haven't known each other for very long, yet the moments we've shared already mean more to me than years of my life before you. You brought a lightness and warmth into my days that I didn't even know was missing. Without even trying, you healed parts of me that were quietly exhausted, and just being around you feels like coming home.
         </p>
 
-        <div class="highlight-quote">
-          “Nuvvu naa life lo oka true gem, Mani. Ee prapancham lo andari kante nene chala lucky—endukante naa time ni neetho spend chese chance naaku dorikindi.”
+        <div class="telugu-highlight">
+          Time chala precious antaru… kani aa time neeku ivvadam naa life lo best decision, baby. Naa prathi roju, prathi nimisham, forever neekosame ivvalani undi—neetho undi, nee prathi sketch ki, prathi colour ki life long clap kottadaniki nenu ready. 🎨🍬
+        </div>
+
+        <div class="telugu-highlight">
+          Nuvvu puttinanduku thanks cheppali anukunna, but actually thanks cheppalsindi ee prapancham ki—nannu nee daggaraki techinanduku.<br><br>
+          Nee daggara unte naaku peddaga em cheyyalsina avasaram ledu, just nuvvu unte chaalu. Nee navvu, nee silly mood, nee arts... anni naaku istam.
         </div>
 
         <p>
-          People always talk about how precious time is, and if I had any control over it, I wouldn't hesitate for a second to hand you my forever. Even when life only gives us small, stolen windows to meet, every single minute with you, cutie, stays with me long after we say goodbye.
+          Nuvvu oka blank page ni kuda colourful ga chesthav, nannu chesinattu. Happy Birthday Bangaram! 🥹💖
         </p>
 
         <p>
-          And because it's midnight and your day has officially begun, I already have a small surprise waiting for you—a fresh book for your art and some sweets to match the sweetness you bring into my world. <strong>Nee prathi sketch ki, prathi colour ki, nenu clap kottadaniki ready.</strong> 🍬🎨
+          Have a wonderful birthday and an amazing year filled with all the joy in the world. I hope everything you wish for happens, baby. ✨🎂 Happy 26!
         </p>
 
-        <div class="telugu-box">
-          <strong>Nuvvu puttinanduku thanks cheppali anukunna, but actually thanks cheppali anedi ee prapancham ki: nannu nee daggaraki techinanduku.</strong> Nee daggara unte naaku peddaga em cheyyalsina avasaram ledu. Just nuvvu unte chaalu. Nee navvu, nee silly mood, nee paint stains, anni naaku istam. Nuvvu oka blank page ni kuda colourful ga chesthav, nannu chesinattu.
-        </div>
-
-        <p>
-          <strong>I love you so much, baby—today, tomorrow, and always. Have the happiest birthday, my Potti! ❤️🥳</strong>
+        <p class="closing-line">
+          I love you so much, baby—today, tomorrow, and forever. Have the happiest birthday, my Mani! ❤️🥳🎨
         </p>
       </div>
 
-      <footer class="footer-action">
-        <button class="love-btn" id="celebrateBtn" type="button">Tap for More Balloons & Love 🎈💖</button>
-        <div class="counter-text" id="loveCounter"></div>
-      </footer>
+      <!-- FINAL BALCONY / TERRACE LANTERN SURPRISE -->
+      <div class="terrace-section">
+        <button class="terrace-btn" id="terraceBtn" type="button">One Last thing— Tap After Reading</button>
+        <div class="terrace-reveal-box" id="terraceRevealBox">
+          <p>
+            Come out onto your balcony right now and look toward my terrace! I'm flying a sky lantern into the air just for you and your 26th birthday. Make a wish, baby! 🏮❤️🌌
+          </p>
+        </div>
+      </div>
     </article>
   </main>
 
   <script>
-    var partyLayer = document.getElementById('partyLayer');
-    var balloonColors = ['#ff4769', '#ffbe0b', '#3a86ff', '#06d6a0', '#ff85a1', '#9b5de5'];
-    var partyEmojis = ['🎉', '✨', '🎂', '❤️', '🎨', '🥳', '🌸', '💖'];
+    var balloonBack = document.getElementById('balloonBack');
+    var balloonFront = document.getElementById('balloonFront');
+    var balloonColors = ['#f47292', '#f59e0b', '#38bdf8', '#34d399', '#fb7185', '#a78bfa', '#fb923c'];
+    var confettiIcons = ['✨', '🌸', '🎨', '💖', '🎈', '🍬'];
     var bgMusic = document.getElementById('bgMusic');
     var musicBtn = document.getElementById('musicBtn');
+    var audioUnlocked = false;
+    var START_TIME = 115;
 
-    function spawnBalloon() {
+    function spawnBalloon(inFront) {
       var b = document.createElement('div');
       b.className = 'balloon';
-      b.style.left = (Math.random() * 90) + 'vw';
+      if (inFront) {
+        var isLeft = Math.random() < 0.5;
+        b.style.left = isLeft ? (Math.random() * 12) + 'vw' : (76 + Math.random() * 12) + 'vw';
+        b.style.transform = 'scale(0.76)';
+      } else {
+        b.style.left = (Math.random() * 88) + 'vw';
+      }
       b.style.backgroundColor = balloonColors[Math.floor(Math.random() * balloonColors.length)];
-      b.style.animationDuration = (Math.random() * 4 + 6.5) + 's';
-      partyLayer.appendChild(b);
-      setTimeout(function() { b.remove(); }, 11000);
+      b.style.animationDuration = (Math.random() * 5 + 9.5) + 's';
+      (inFront ? balloonFront : balloonBack).appendChild(b);
+      setTimeout(function() { b.remove(); }, 15000);
+    }
+
+    function spawnLantern() {
+      var l = document.createElement('div');
+      l.className = 'lantern';
+      l.style.left = (8 + Math.random() * 82) + 'vw';
+      l.style.animationDuration = (Math.random() * 4 + 8.5) + 's';
+      balloonFront.appendChild(l);
+      setTimeout(function() { l.remove(); }, 13000);
     }
 
     function spawnConfetti() {
       var c = document.createElement('div');
       c.className = 'confetti';
-      c.innerText = partyEmojis[Math.floor(Math.random() * partyEmojis.length)];
+      c.innerText = confettiIcons[Math.floor(Math.random() * confettiIcons.length)];
       c.style.left = (Math.random() * 92) + 'vw';
-      c.style.animationDuration = (Math.random() * 2.5 + 3) + 's';
-      partyLayer.appendChild(c);
-      setTimeout(function() { c.remove(); }, 6000);
+      c.style.animationDuration = (Math.random() * 3 + 4.5) + 's';
+      balloonFront.appendChild(c);
+      setTimeout(function() { c.remove(); }, 8000);
     }
 
-    /* Slower, More Suspenseful Scanner Sequence (5.5 seconds total) */
-    window.addEventListener('DOMContentLoaded', function() {
-      setTimeout(function() {
-        document.getElementById('scanBar').style.width = '100%';
-        document.getElementById('line1').classList.add('visible');
-      }, 400);
+    var terminalBox = document.getElementById('terminalBox');
+    var progressFill = document.getElementById('progressFill');
+    var gameZone = document.getElementById('gameZone');
 
-      setTimeout(function() {
-        document.getElementById('line2').classList.add('visible');
-      }, 1700);
+    var scanSteps = [
+      { text: '> Scanning face... 999% CUTENESS OVERLOAD 💖', warn: false, pct: 25, delay: 600 },
+      { text: '> Checking artist skills... MASTERPIECE LEVEL 🎨', warn: false, pct: 55, delay: 2000 },
+      { text: '> Warning: Potti attitude level too high to contain! 😂', warn: true, pct: 82, delay: 3400 },
+      { text: '> SERVER OVERLOAD! Complete 3 checks to stabilize!', warn: true, pct: 100, delay: 4800 }
+    ];
 
+    scanSteps.forEach(function(step) {
       setTimeout(function() {
-        document.getElementById('line3').classList.add('visible');
-      }, 3100);
-
-      setTimeout(function() {
-        document.getElementById('line4').classList.add('visible');
-      }, 4400);
-
-      setTimeout(function() {
-        document.getElementById('defuseZone').style.display = 'block';
-      }, 5400);
+        var line = document.createElement('div');
+        line.className = 'term-line' + (step.warn ? ' term-warn' : '');
+        line.innerText = step.text;
+        terminalBox.appendChild(line);
+        progressFill.style.width = step.pct + '%';
+      }, step.delay);
     });
 
-    /* 5-Tap Dodging Defuse Button */
-    var taps = 0;
-    var defuseBtn = document.getElementById('defuseBtn');
-    var dodgeStatus = document.getElementById('dodgeStatus');
-
-    defuseBtn.addEventListener('click', function() {
-      if (taps === 0) {
-        bgMusic.load();
+    var questions = [
+      {
+        step: 'Security Check 1 of 3',
+        q: 'Who is officially the cutest, most talented artist on Earth? 🎨',
+        options: [
+          'Obviously me (Mani) 💅✨',
+          'The girl reading this right now 💖',
+          'All of the above (100% facts) 🏆'
+        ],
+        reply: 'Correct! System verified 100% cuteness! 💖'
+      },
+      {
+        step: 'Security Check 2 of 3',
+        q: 'Potti kopam vachinappudu em jaruguthundi? 😂🔥',
+        options: [
+          'Full mass warning mode ON 😤⚡',
+          '2 minutes lo malli cute ga navvesthundi 😄💖',
+          'Both — danger + cuteness combo! 🏆✨'
+        ],
+        reply: 'Haha 100% accurate! System locked in! 😂❤️'
+      },
+      {
+        step: 'Final Check 3 of 3',
+        q: 'What happens whenever Potti smiles or laughs? 😄',
+        options: [
+          'Everything instantly feels lighter ✨',
+          'Somebody falls in love all over again ❤️',
+          'Both — zero doubts about it 🌟'
+        ],
+        reply: 'Verified! Heart rate officially elevated! 🚀'
       }
+    ];
 
-      taps++;
+    var currentQ = 0;
+    var isTransitioning = false;
+    var stepCounter = document.getElementById('stepCounter');
+    var questionText = document.getElementById('questionText');
+    var optionsList = document.getElementById('optionsList');
+    var statusMsg = document.getElementById('statusMsg');
 
-      if (taps === 1) {
-        dodgeStatus.innerText = 'Whoa! Too fast Potti! (1 / 5) 🔥';
-        defuseBtn.innerText = '💥 CATCH ME CUTIE!';
-        defuseBtn.style.top = '25%';
-        defuseBtn.style.left = '32%';
-      } else if (taps === 2) {
-        dodgeStatus.innerText = 'Nice reflexes Mani! Keep going! (2 / 5) 🎨';
-        defuseBtn.innerText = '⚡ OVER HERE BABY!';
-        defuseBtn.style.top = '74%';
-        defuseBtn.style.left = '68%';
-      } else if (taps === 3) {
-        dodgeStatus.innerText = 'Halfway stabilized! Dont stop! (3 / 5) 😂';
-        defuseBtn.innerText = '🎯 TOO SLOW POTTI!';
-        defuseBtn.style.top = '28%';
-        defuseBtn.style.left = '68%';
-      } else if (taps === 4) {
-        dodgeStatus.innerText = 'CRITICAL! 1 FINAL TAP TO UNLOCK! (4 / 5) 🚀';
-        defuseBtn.innerText = '💖 TAP TO UNLOCK!';
-        defuseBtn.style.top = '65%';
-        defuseBtn.style.left = '38%';
-        defuseBtn.style.transform = 'translate(-50%, -50%) scale(1.12)';
-      } else {
-        dodgeStatus.innerText = '💥 SYSTEM OVERLOAD! UNLOCKING BIRTHDAY MODE... 🎉';
-        defuseBtn.disabled = true;
+    function renderQuestion(idx) {
+      var item = questions[idx];
+      stepCounter.innerText = item.step;
+      questionText.innerText = item.q;
+      optionsList.innerHTML = '';
 
-        bgMusic.play().then(function() {
-          musicBtn.innerText = 'Pause ⏸️';
-        }).catch(function() {
-          musicBtn.innerText = 'Play Song ▶️';
+      item.options.forEach(function(optText) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.innerText = optText;
+        btn.addEventListener('click', function() {
+          if (isTransitioning) return;
+          isTransitioning = true;
+          unlockAndSeekAudio();
+          btn.className = 'opt-btn selected';
+          statusMsg.innerText = item.reply;
+
+          for (var i = 0; i < 6; i++) spawnConfetti();
+
+          setTimeout(function() {
+            currentQ++;
+            if (currentQ < questions.length) {
+              isTransitioning = false;
+              renderQuestion(currentQ);
+              statusMsg.innerText = 'Nice choice Cutie! Next check... 👇';
+            } else {
+              document.body.classList.remove('intro-bg');
+              setTimeout(function() {
+                document.getElementById('scannerCard').style.display = 'none';
+                document.getElementById('letterCard').style.display = 'block';
+                playFromPeak();
+
+                setInterval(function() { spawnBalloon(false); }, 1350);
+                setInterval(function() { spawnBalloon(true); }, 2300);
+
+                for (var b = 0; b < 8; b++) {
+                  setTimeout(function() { spawnBalloon(false); }, b * 260);
+                  if (b % 2 === 0) {
+                    setTimeout(function() { spawnBalloon(true); }, b * 340);
+                  }
+                }
+                for (var c = 0; c < 18; c++) {
+                  setTimeout(spawnConfetti, c * 80);
+                }
+              }, 850);
+            }
+          }, 950);
         });
+        optionsList.appendChild(btn);
+      });
+    }
 
-        setTimeout(function() {
-          document.body.classList.add('party-mode');
-          document.getElementById('scannerCard').style.display = 'none';
-          document.getElementById('letterCard').style.display = 'block';
+    setTimeout(function() {
+      gameZone.style.display = 'block';
+      renderQuestion(0);
+    }, 5400);
 
-          setInterval(spawnBalloon, 1100);
-          for (var m = 0; m < 16; m++) setTimeout(spawnBalloon, m * 85);
-          for (var n = 0; n < 40; n++) setTimeout(spawnConfetti, n * 40);
-        }, 1100);
+    function unlockAndSeekAudio() {
+      if (!audioUnlocked) {
+        audioUnlocked = true;
+        bgMusic.muted = true;
+        bgMusic.play().then(function() {
+          bgMusic.pause();
+          bgMusic.muted = false;
+          try {
+            bgMusic.currentTime = START_TIME;
+          } catch (e) {}
+        }).catch(function() {
+          bgMusic.muted = false;
+        });
       }
-    });
+    }
+
+    function playFromPeak() {
+      bgMusic.muted = false;
+      try {
+        if (Math.abs(bgMusic.currentTime - START_TIME) > 3) {
+          bgMusic.currentTime = START_TIME;
+        }
+      } catch (e) {}
+      bgMusic.play().then(function() {
+        musicBtn.innerText = 'Pause ⏸️';
+      }).catch(function() {
+        musicBtn.innerText = 'Play Song ▶️';
+      });
+    }
 
     musicBtn.addEventListener('click', function() {
       if (bgMusic.paused) {
@@ -606,24 +745,21 @@
         });
       } else {
         bgMusic.pause();
-        musicBtn.innerText = 'Play Song ▶️';
+        musicBtn.innerText = 'Play ▶️';
       }
     });
 
-    bgMusic.addEventListener('play', function() {
-      musicBtn.innerText = 'Pause ⏸️';
-    });
-
-    bgMusic.addEventListener('pause', function() {
-      musicBtn.innerText = 'Play Song ▶️';
-    });
-
-    var loveCount = 0;
-    document.getElementById('celebrateBtn').addEventListener('click', function() {
-      loveCount++;
-      document.getElementById('loveCounter').innerText = '💖 ' + (loveCount * 100) + '% Unlimited Love Sent to Baby Mani! 🎈';
-      for (var p = 0; p < 7; p++) setTimeout(spawnBalloon, p * 90);
-      for (var q = 0; q < 20; q++) setTimeout(spawnConfetti, q * 45);
+    var lanternIntervalStarted = false;
+    document.getElementById('terraceBtn').addEventListener('click', function() {
+      document.getElementById('terraceRevealBox').style.display = 'block';
+      this.innerText = '🏮 Sky Lantern Launched! Look Outside! ✨';
+      for (var i = 0; i < 8; i++) {
+        setTimeout(spawnLantern, i * 250);
+      }
+      if (!lanternIntervalStarted) {
+        lanternIntervalStarted = true;
+        setInterval(spawnLantern, 1800);
+      }
     });
   </script>
 </body>
